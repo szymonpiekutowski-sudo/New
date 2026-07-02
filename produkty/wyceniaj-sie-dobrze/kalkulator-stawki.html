@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator stawki freelancera — Wyceniaj się dobrze</title>
+<style>
+  :root{--ink:#1a1d23;--soft:#4b5262;--bg:#f7f6f2;--card:#fff;--accent:#1f5eff;--line:#e5e2d9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55;padding:32px 16px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-size:1.7rem;letter-spacing:-.02em;text-align:center}
+  .sub{text-align:center;color:var(--soft);margin:8px 0 28px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .panel h2{font-size:1.05rem;margin-bottom:14px}
+  label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+  label span{font-weight:400;color:var(--soft)}
+  input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+  .result{background:var(--ink);color:#fff;border:none}
+  .result h2{color:#fff}
+  .big{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+  .big small{font-size:1rem;font-weight:500;color:#b9bdc9}
+  .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333846;font-size:.92rem}
+  .row:last-child{border:none}
+  .row b{font-variant-numeric:tabular-nums}
+  .hint{font-size:.82rem;color:#b9bdc9;margin-top:14px}
+  .warn{margin-top:10px;padding:10px 12px;border-radius:8px;background:#3a2c14;color:#ffd48a;font-size:.85rem;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kalkulator stawki freelancera</h1>
+  <p class="sub">Policz stawkę, która naprawdę utrzyma Twoją firmę — z podatkami, ZUS-em, urlopem i pustymi tygodniami.</p>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>1. Ile potrzebujesz i ile kosztuje firma</h2>
+      <label>Koszty życia „na rękę" miesięcznie <span>(mieszkanie, jedzenie, życie)</span></label>
+      <input type="number" id="zycie" value="6000">
+      <label>Koszty firmy miesięcznie <span>(sprzęt, soft, księgowość, marketing)</span></label>
+      <input type="number" id="firma" value="800">
+      <label>Składki ZUS + zdrowotna miesięcznie <span>(ulga na start ≈ 460 zł, mały ZUS ≈ 900 zł, pełny ≈ 2200 zł)</span></label>
+      <input type="number" id="zus" value="900">
+      <label>Forma opodatkowania</label>
+      <select id="podatek">
+        <option value="0.085">Ryczałt 8,5%</option>
+        <option value="0.12" selected>Ryczałt 12% (IT)</option>
+        <option value="0.15">Ryczałt 15%</option>
+        <option value="0.12skala">Skala podatkowa ~12% (uprość.)</option>
+        <option value="0.19">Podatek liniowy 19%</option>
+      </select>
+      <label>Poduszka / inwestycje <span>(% przychodu odkładany co miesiąc)</span></label>
+      <input type="number" id="poduszka" value="10">
+
+      <h2 style="margin-top:22px">2. Ile realnie sprzedajesz godzin</h2>
+      <label>Godziny pracy dziennie</label>
+      <input type="number" id="godziny" value="8">
+      <label>Dni robocze w tygodniu</label>
+      <input type="number" id="dni" value="5">
+      <label>Tygodnie urlopu + świąt rocznie</label>
+      <input type="number" id="urlop" value="5">
+      <label>Tygodnie choroby / przestojów rocznie</label>
+      <input type="number" id="choroba" value="2">
+      <label>% godzin faktycznie sprzedanych <span>(reszta to marketing, oferty, administracja — realnie 50–70%)</span></label>
+      <input type="number" id="billable" value="60">
+    </div>
+
+    <div class="panel result">
+      <h2>Twoja minimalna stawka</h2>
+      <div class="big" id="stawkaH">— <small>zł/godz. netto</small></div>
+      <div class="big" style="font-size:1.4rem" id="stawkaD">— <small>zł/dzień</small></div>
+      <div style="margin-top:16px">
+        <div class="row"><span>Potrzebny przychód mies.</span><b id="przychod">—</b></div>
+        <div class="row"><span>w tym podatek</span><b id="wPodatek">—</b></div>
+        <div class="row"><span>w tym ZUS</span><b id="wZus">—</b></div>
+        <div class="row"><span>w tym koszty firmy</span><b id="wFirma">—</b></div>
+        <div class="row"><span>w tym poduszka</span><b id="wPoduszka">—</b></div>
+        <div class="row"><span>Sprzedawalne godziny mies.</span><b id="godzMies">—</b></div>
+      </div>
+      <div class="warn" id="warn"></div>
+      <p class="hint">To stawka <b>minimalna</b> — poniżej niej dopłacasz do interesu.
+      Stawkę rynkową ustaw wyżej: minimum + marża negocjacyjna 20–30%.
+      Uproszczenie: podatek liczony od przychodu po ZUS, bez kwoty wolnej i składki
+      zdrowotnej zależnej od dochodu — traktuj wynik jako dolną granicę.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const zl = n => Math.round(n).toLocaleString("pl-PL") + " zł";
+
+function licz() {
+  const zycie = +$("zycie").value || 0;
+  const firma = +$("firma").value || 0;
+  const zus = +$("zus").value || 0;
+  const stawkaPod = parseFloat($("podatek").value) || 0.12;
+  const poduszkaPct = (+$("poduszka").value || 0) / 100;
+
+  // Szukamy przychodu P: P = zycie + firma + zus + podatek(P) + poduszka(P)
+  // podatek ≈ stawka * (P - zus); poduszka = pct * P
+  // P (1 - stawka - pct) = zycie + firma + zus - stawka*zus
+  const mianownik = 1 - stawkaPod - poduszkaPct;
+  const przychod = mianownik > 0.05
+    ? (zycie + firma + zus - stawkaPod * zus) / mianownik : NaN;
+
+  const godziny = +$("godziny").value || 0;
+  const dni = +$("dni").value || 0;
+  const urlop = +$("urlop").value || 0;
+  const choroba = +$("choroba").value || 0;
+  const billable = (+$("billable").value || 0) / 100;
+
+  const tygodnie = Math.max(0, 52 - urlop - choroba);
+  const godzMies = godziny * dni * tygodnie / 12 * billable;
+
+  const stawkaH = przychod / godzMies;
+  const podatek = stawkaPod * (przychod - zus);
+  const poduszka = poduszkaPct * przychod;
+
+  $("przychod").textContent = isFinite(przychod) ? zl(przychod) : "—";
+  $("wPodatek").textContent = isFinite(podatek) ? zl(podatek) : "—";
+  $("wZus").textContent = zl(zus);
+  $("wFirma").textContent = zl(firma);
+  $("wPoduszka").textContent = isFinite(poduszka) ? zl(poduszka) : "—";
+  $("godzMies").textContent = isFinite(godzMies) ? Math.round(godzMies) + " h" : "—";
+  $("stawkaH").innerHTML = (isFinite(stawkaH) ? Math.ceil(stawkaH / 5) * 5 : "—") + " <small>zł/godz. netto</small>";
+  $("stawkaD").innerHTML = (isFinite(stawkaH) ? zl(stawkaH * godziny) : "—") + " <small>/ dzień</small>";
+
+  const w = $("warn");
+  if (isFinite(stawkaH) && godzMies < 60) {
+    w.style.display = "block";
+    w.textContent = "Uwaga: sprzedajesz mniej niż 60 h miesięcznie — każda nieobecność mocno podbija wymaganą stawkę. Rozważ zwiększenie % godzin sprzedanych albo produkty cyfrowe jako drugą nogę przychodu.";
+  } else { w.style.display = "none"; }
+}
+
+document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", licz));
+licz();
+</script>
+</body>
+</html>

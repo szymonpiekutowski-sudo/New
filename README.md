@@ -9,14 +9,20 @@ model o najniższych kosztach, najwyższej marży (~95%) i najmniejszej liczbie 
 |---|---|
 | [`PLAN-BIZNESU.md`](PLAN-BIZNESU.md) | Model biznesowy, matematyka do 10 tys. zł/mies., koszty, plan startu na 8 tygodni |
 | [`PLAYBOOK.md`](PLAYBOOK.md) | Operacje po starcie: ~2h tygodniowo, co automatyzujemy i czym |
-| [`sklep/`](sklep/) | Gotowy sklep internetowy (statyczny HTML — hosting za 0 zł, brak serwera do utrzymania) |
-| [`marketing/`](marketing/) | 10 gotowych postów startowych + plan treści SEO na 3 miesiące |
+| [`sklep/`](sklep/) | Gotowy sklep internetowy (statyczny HTML — hosting za 0 zł) + regulamin i polityka prywatności |
+| [`produkty/`](produkty/) | **Gotowe produkty do sprzedaży**: pakiet dokumentów, e-book + działający kalkulator stawki, specyfikacja systemu Notion |
+| [`marketing/`](marketing/) | 10 postów startowych, plan SEO, lead magnet (darmowa checklista), 3-mailowa sekwencja powitalna |
 | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Automatyczny deploy sklepu na GitHub Pages przy każdym pushu |
 
 ## Szybki start (jednorazowo, ~1 dzień roboczy)
 
-1. **Wybierz produkty** — edytuj listę w `sklep/index.html` (sekcja `PRODUKTY` na górze skryptu).
-   Rekomendacja niszy i 3 konkretne produkty startowe są w `PLAN-BIZNESU.md`.
+Produkty są już napisane w `produkty/` — Twoja praca to podmiana [PLACEHOLDERÓW] na własne
+dane, eksport do PDF/ZIP i konfiguracja sprzedaży:
+
+1. **Przygotuj pliki produktów**: wyeksportuj dokumenty z `produkty/niezbednik-freelancera/`
+   do DOCX/PDF (pakiet ZIP), e-book z `produkty/wyceniaj-sie-dobrze/` do PDF (+ dołącz
+   `kalkulator-stawki.html` — działa offline), a system Notion zbuduj raz według
+   `produkty/firma-w-notion/instrukcja-budowy.md` i opublikuj jako szablon do duplikacji.
 2. **Załóż konto Stripe** (stripe.com — działa w Polsce) i utwórz *Payment Link* dla każdego
    produktu. W ustawieniach linku ustaw przekierowanie po płatności na
    `https://twoja-domena/dziekujemy.html?p=ID_PRODUKTU`. Wklej linki do konfiguracji produktów.
