@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niezbędnik Freelancera — szablony i narzędzia dla jednoosobowych firm</title>
+<meta name="description" content="Gotowe dokumenty, systemy w Notion i kalkulatory, dzięki którym poprowadzisz jednoosobową firmę szybciej i spokojniej. Kup raz, korzystaj zawsze.">
+<style>
+  :root{
+    --ink:#1a1d23; --ink-soft:#4b5262; --bg:#f7f6f2; --card:#ffffff;
+    --accent:#1f5eff; --accent-dark:#1747c4; --line:#e5e2d9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{padding:20px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+  .hero{padding:72px 0 56px;text-align:center}
+  .hero h1{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:720px;margin:0 auto}
+  .hero p{max-width:560px;margin:20px auto 0;color:var(--ink-soft);font-size:1.1rem}
+  .badge{display:inline-block;background:#e8efff;color:var(--accent-dark);font-size:.8rem;
+         font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:18px}
+  .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;padding:8px 0 64px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;
+        display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,22,30,.05)}
+  .card.featured{border-color:var(--accent);box-shadow:0 4px 20px rgba(31,94,255,.12)}
+  .card .tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .card h3{font-size:1.25rem;margin:8px 0 6px;letter-spacing:-.01em}
+  .card .desc{color:var(--ink-soft);font-size:.95rem;flex:1}
+  .card ul{list-style:none;margin:14px 0;flex:1}
+  .card ul li{padding-left:22px;position:relative;font-size:.92rem;margin-bottom:7px;color:var(--ink-soft)}
+  .card ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .price{font-size:1.6rem;font-weight:800;margin:6px 0 14px}
+  .price small{font-size:.85rem;font-weight:500;color:var(--ink-soft)}
+  .buy{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:700;padding:13px;border-radius:9px;transition:background .15s}
+  .buy:hover{background:var(--accent-dark)}
+  .trust{text-align:center;color:var(--ink-soft);font-size:.85rem;padding-bottom:48px}
+  .newsletter{background:var(--ink);color:#fff;border-radius:16px;padding:40px 32px;text-align:center;margin-bottom:64px}
+  .newsletter h2{font-size:1.4rem;letter-spacing:-.02em}
+  .newsletter p{color:#b9bdc9;margin:8px auto 20px;max-width:460px;font-size:.95rem}
+  .newsletter form{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:220px;padding:12px 14px;border-radius:8px;border:none;font-size:1rem}
+  .newsletter button{padding:12px 22px;border-radius:8px;border:none;background:var(--accent);
+                     color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+  .faq{padding-bottom:64px;max-width:680px;margin:0 auto}
+  .faq h2{text-align:center;font-size:1.5rem;margin-bottom:24px;letter-spacing:-.02em}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq details p{color:var(--ink-soft);margin-top:10px;font-size:.95rem}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-soft);font-size:.85rem;text-align:center}
+  footer a{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Niezbędnik Freelancera</div>
+    <div style="font-size:.85rem;color:var(--ink-soft)">Natychmiastowa dostawa na e-mail</div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <span class="badge">Dla freelancerów i jednoosobowych firm</span>
+  <h1>Przestań wymyślać koło na nowo. Gotowe dokumenty i systemy do prowadzenia Twojej firmy.</h1>
+  <p>Kup raz, pobierz od razu, korzystaj bez ograniczeń. Oszczędzasz dziesiątki godzin
+     na rzeczach, które ktoś już przemyślał za Ciebie.</p>
+</section>
+
+<section class="wrap"><div class="products" id="products"></div></section>
+
+<p class="trust wrap">🔒 Bezpieczna płatność Stripe (BLIK, karta, Przelewy24) · natychmiastowe pobranie · faktura na życzenie</p>
+
+<div class="wrap">
+  <section class="newsletter">
+    <h2>Darmowa checklista: 12 rzeczy do ogarnięcia przed pierwszą fakturą</h2>
+    <p>Zapisz się, a wyślemy Ci ją od razu. Potem raz w tygodniu jedna konkretna
+       porada o prowadzeniu jednoosobowej firmy. Zero spamu.</p>
+    <!-- KONFIGURACJA: podmień action na URL formularza z MailerLite/ConvertKit -->
+    <form action="#" method="post">
+      <input type="email" name="email" placeholder="Twój e-mail" required>
+      <button type="submit">Wyślij checklistę</button>
+    </form>
+  </section>
+</div>
+
+<section class="faq wrap">
+  <h2>Częste pytania</h2>
+  <details><summary>Jak otrzymam produkt?</summary>
+    <p>Od razu po opłaceniu zostaniesz przekierowany(-a) na stronę pobierania, a potwierdzenie
+       z linkiem dostaniesz też na e-mail. Całość trwa mniej niż minutę.</p></details>
+  <details><summary>Czy dostanę fakturę?</summary>
+    <p>Tak — w trakcie płatności możesz podać dane firmy i NIP, faktura przyjdzie automatycznie.</p></details>
+  <details><summary>Czy mogę zwrócić produkt?</summary>
+    <p>Treści cyfrowe dostarczamy natychmiast, dlatego zgodnie z prawem — za Twoją zgodą wyrażoną
+       przy zakupie — prawo odstąpienia wygasa z chwilą pobrania. Jeśli jednak coś jest nie tak,
+       napisz do nas: znajdziemy rozwiązanie.</p></details>
+  <details><summary>Czy szablony umów zastępują prawnika?</summary>
+    <p>Nie — to punkt startowy oszczędzający czas i pieniądze, przygotowany z dbałością o polskie
+       realia. Przy nietypowych kontraktach skonsultuj wersję końcową z prawnikiem.</p></details>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 · <a href="#">Regulamin</a> · <a href="#">Polityka prywatności</a> · kontakt: kontakt@twojadomena.pl
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   PRODUKTY — jedyna rzecz do edycji.
+   `link` = Stripe Payment Link (stripe.com → Payment Links).
+   W ustawieniach linku ustaw przekierowanie po płatności na:
+   https://twoja-domena/dziekujemy.html?p=ID
+   ============================================================ */
+const PRODUKTY = [
+  {
+    id: "dokumenty",
+    tag: "Bestseller",
+    nazwa: "Niezbędnik freelancera — pakiet dokumentów",
+    opis: "Wszystkie dokumenty, których potrzebujesz od pierwszego klienta.",
+    punkty: [
+      "Wzory umów: o dzieło, zlecenie, B2B (edytowalne)",
+      "Szablon oferty i wyceny, który zamyka sprzedaż",
+      "Checklista onboardingu nowego klienta",
+      "Gotowe e-maile: follow-up, przypomnienie o płatności",
+    ],
+    cena: "149 zł",
+    link: "https://buy.stripe.com/TWOJ_LINK_1",
+    featured: true,
+  },
+  {
+    id: "notion",
+    tag: "System",
+    nazwa: "Firma w Notion — system operacyjny freelancera",
+    opis: "Jedno miejsce na klientów, projekty i finanse. Wdrożenie w 30 minut.",
+    punkty: [
+      "CRM klientów i pipeline projektów",
+      "Tracker przychodów, kosztów i podatków",
+      "Baza wiedzy i szablony powtarzalnych zadań",
+      "Instrukcja wdrożenia wideo",
+    ],
+    cena: "99 zł",
+    link: "https://buy.stripe.com/TWOJ_LINK_2",
+  },
+  {
+    id: "stawki",
+    tag: "E-book + narzędzie",
+    nazwa: "Wyceniaj się dobrze — e-book i kalkulator stawki",
+    opis: "Policz stawkę, która utrzyma Twoją firmę — zamiast zgadywać.",
+    punkty: [
+      "Kalkulator: koszty + ZUS + podatek + urlop → stawka",
+      "E-book: 60 stron o wycenach bez lania wody",
+      "3 skrypty rozmów o podwyżce stawki",
+    ],
+    cena: "79 zł",
+    link: "https://buy.stripe.com/TWOJ_LINK_3",
+  },
+];
+
+document.getElementById("products").innerHTML = PRODUKTY.map(p => `
+  <div class="card${p.featured ? " featured" : ""}">
+    <span class="tag">${p.tag}</span>
+    <h3>${p.nazwa}</h3>
+    <p class="desc">${p.opis}</p>
+    <ul>${p.punkty.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div class="price">${p.cena} <small>· jednorazowo</small></div>
+    <a class="buy" href="${p.link}">Kup i pobierz teraz</a>
+  </div>`).join("");
+</script>
+</body>
+</html>

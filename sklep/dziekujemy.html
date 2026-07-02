@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dziękujemy za zakup!</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:#f7f6f2;color:#1a1d23;line-height:1.6;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}
+  .box{background:#fff;border:1px solid #e5e2d9;border-radius:16px;padding:44px 36px;max-width:520px;text-align:center;
+       box-shadow:0 4px 20px rgba(20,22,30,.06)}
+  h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 10px}
+  p{color:#4b5262;margin:0 0 24px}
+  .dl{display:inline-block;background:#1f5eff;color:#fff;text-decoration:none;font-weight:700;
+      padding:14px 28px;border-radius:9px}
+  .dl:hover{background:#1747c4}
+  .note{font-size:.85rem;color:#8a8f9c;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div style="font-size:2.5rem">🎉</div>
+  <h1>Dziękujemy za zakup!</h1>
+  <p id="msg">Twój produkt jest gotowy do pobrania. Link znajdziesz też w e-mailu z potwierdzeniem.</p>
+  <a class="dl" id="download" href="#">Pobierz produkt</a>
+  <p class="note">Problem z pobraniem? Napisz: kontakt@twojadomena.pl — odpowiadamy w 24 h.</p>
+</div>
+
+<script>
+/* ============================================================
+   LINKI DO POBRANIA — podmień na własne adresy plików
+   (np. prywatne linki z Dropbox/Google Drive/R2).
+   Stripe przekierowuje tu z parametrem ?p=ID produktu.
+   ============================================================ */
+const POBIERANIE = {
+  dokumenty: { nazwa: "Niezbędnik freelancera", url: "https://TWOJ-HOSTING/niezbednik.zip" },
+  notion:    { nazwa: "Firma w Notion",         url: "https://TWOJ-HOSTING/firma-w-notion.pdf" },
+  stawki:    { nazwa: "Wyceniaj się dobrze",    url: "https://TWOJ-HOSTING/wyceny.zip" },
+};
+
+const id = new URLSearchParams(location.search).get("p");
+const produkt = POBIERANIE[id];
+if (produkt) {
+  document.getElementById("msg").textContent =
+    `„${produkt.nazwa}" jest gotowy do pobrania. Link znajdziesz też w e-mailu z potwierdzeniem.`;
+  document.getElementById("download").href = produkt.url;
+} else {
+  document.getElementById("download").href = "mailto:kontakt@twojadomena.pl?subject=Problem z pobraniem";
+  document.getElementById("download").textContent = "Napisz do nas po link";
+}
+</script>
+</body>
+</html>
